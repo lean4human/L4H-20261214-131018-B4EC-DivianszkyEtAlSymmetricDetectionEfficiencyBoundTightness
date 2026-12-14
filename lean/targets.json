@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1028e1a48a9f848bf138bd68d12b7c1f12b7ea1194a9f8d012244f4df890d257",
-      "source": {
-        "revision": "d3ebd27dea52ea09c2b39823717a1b60561df448",
-        "path": "README.md",
-        "sha256": "16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224",
-        "authors": [
-          "Péter Diviánszky",
-          "István Márton",
-          "Erika Bene",
-          "Tamás Vértesi"
-        ],
-        "locator": "§II.C, printed and PDF p. 6, unnumbered question in the paragraph after Eq. (38) that compares general qubit measurements with rank-one projective measurements.",
-        "prior_credit": "Diviánszky, Márton, Bene, and Vértesi derive the rank-one projective threshold with no detection assigned to +1 in Eqs. (37)–(38) and give it as an upper bound for the general symmetric threshold. In §III.D (p. 12, Eqs. (68)–(74)) they adapt the Gisin–Gisin model (Ref. [27]) to simulate the full rank-one three-outcome statistics at detection efficiency 1/2 with one classical bit. This gives the same lower bound for the general threshold via the reduction under pointwise symmetry."
-      },
       "reading": {
         "en": {
           "statement": "Is the upper bound $1/K_D$ tight for the general symmetric detection-efficiency threshold? In the model defined below, decide whether\n$$\\eta_{\\mathrm{gen}}=\\frac{1}{K_D}.$$\n\n> Hence, we can say that the most general symmetric detection efficiency threshold is upper bounded by $1/K_D$, and it is an open problem whether this upper bound is tight or not.\n\nIn the same paragraph, the authors first ask whether keeping no detection as a third outcome can lower the threshold. They also point out that the general binary qubit maximum $Q(M)$ in Eq. (7) can exceed the rank-one projective maximum $q(M)$ in Eq. (8). The benchmark $1/K_D$ uses $q(M)$.\n\nFor each finite real matrix $M\\in\\mathbb R^{n\\times m}$ let $S(M)=\\sum_{x,y}M_{xy}$. The quantities in Eqs. (8), (12) and (19)–(20) are\n$$\n\\begin{aligned}\nq(M)&=\\max_{a_x,u_y\\in S^2}\\sum_{x,y}M_{xy}\\,a_x\\cdot u_y,\\\\\nL_2(M)&=\\max_{f,g}\\sum_{x,y}M_{xy}\\,g(f(x),y),\\\\\nK_D&=\\sup_{\\substack{n,m\\ge1,\\ M\\in\\mathbb R^{n\\times m}\\\\ L_2(M)>S(M)}}\\frac{q(M)-S(M)}{L_2(M)-S(M)}.\n\\end{aligned}\n$$\nHere $S^2$ is the unit sphere in $\\mathbb R^3$, $f:[n]\\to\\{0,1\\}$ and $g:\\{0,1\\}\\times[m]\\to\\{+1,-1\\}$. The supremum ranges over all finite sizes.\n\nFor this formulation of the general model, take arbitrary qubit density matrices $\\rho_x$ and arbitrary three-outcome qubit POVMs $(E_{o\\mid y})_{o\\in A}$, with $E_{o\\mid y}$ positive semidefinite and $\\sum_{o\\in A}E_{o\\mid y}=I$. The full conditional distribution and symmetry condition are\n$$P(o\\mid x,y)=\\operatorname{tr}(\\rho_xE_{o\\mid y}),\\qquad P(\\bot\\mid x,y)=1-\\eta\\quad\\text{for every }x,y.$$\nThe symmetry condition applies to the chosen preparations. For the same sizes and outcomes, let $C_A(n,m)$ be the convex hull of the deterministic one-bit behaviors\n$$P(o\\mid x,y)=\\mathbf 1_{\\{o=g(f(x),y)\\}},\\qquad f:[n]\\to\\{0,1\\},\\quad g:\\{0,1\\}\\times[m]\\to A.$$\nDefine $\\eta_{\\mathrm{gen}}$ as the infimum of the efficiencies $\\eta\\in[0,1]$ for which some finite experiment above has $P\\notin C_A(n,m)$. For rank-one projective measurements with independent loss, assigning every no-detection event to $+1$ gives the binary threshold $1/K_D$ in Eqs. (37)–(38). Merging $\\bot$ with $+1$ preserves classical one-bit simulability, so every violation in that binary model gives a violation in the full three-outcome model at the same efficiency. Thus $\\eta_{\\mathrm{gen}}\\le 1/K_D$.\n\nLet $\\eta_3$ denote the threshold when $\\bot$ is kept and Bob uses rank-one projective measurements with independent erasure of probability $1-\\eta$. Under the pointwise symmetry above, $\\eta_3=\\eta_{\\mathrm{gen}}$. One can rescale the intersection of the Bloch ball with the affine hull of the preparation vectors, express the conditional click statistics by binary qubit effects, and implement those effects by projective measurement and classical relabeling of clicks. Such relabeling preserves the classical one-bit set. In this formulation, a strict improvement from the third outcome is therefore equivalent to $\\eta_{\\mathrm{gen}}<1/K_D$.\n\nIn §III.D (p. 12), the authors adapt the Gisin–Gisin model (Ref. [27]) to simulate the three-outcome rank-one statistics with one classical bit at efficiency $1/2$. Mixing preparations and adding independent erasure extend the simulation to mixed states and lower efficiencies. The threshold relation then gives $1/2\\le\\eta_{\\mathrm{gen}}\\le 1/K_D$.",
@@ -38,7 +23,46 @@
           "title": "Diviánszky–Márton–Bene–Vértesi 关于一般对称检测效率上界紧性的提问",
           "value": "判定允许一般量子比特测量并显式保留未探测结果后，能否在比论文秩一二结果模型阈值更低的对称检测效率下认证量子比特。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零效率只产生未探测。效率一在全部所选输入上消除未探测概率。分母为零的矩阵对合并后的二结果模型无法产生严格违例。单位球边界对应纯态，零效应由 POVM 允许。阈值与常数均可由序列逼近。",
+        "correspondence": {
+          "conclusion": "判定冻结模型中的 η_gen 是否等于 1/K_D。式 (37)–(38) 的结论和输出合并给该数是上界。由此，否定方向等价于 η_gen 严格低于该上界。",
+          "correspondence": "用 Fin 表示输入、消息和结果，通过 Pauli 坐标将任意态、POVM 与概率转成实坐标。经典集合的线性函数极值来自确定性策略，完整三结果集合本身保留所有凸组合。两个跨尺寸的极限运算分别是候选效率的下确界和见证比值的上确界。",
+          "definitions": "式 (8)、(12)、(19)–(20) 分别给 q、L₂、K_D 及 S。冻结题面以任意态、三个正效应、逐输入对相同的未探测概率和经典单比特凸包明确一般模型。对称阈值取能给出非经典完整分布的效率下确界。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=3 https://arxiv.org/pdf/2211.17185v2#page=4 https://arxiv.org/pdf/2211.17185v2#page=6",
+          "hypotheses": "见证规模为任意正有限尺寸。量子发送系统维数为二，Bob 每个设置有三个结果，所有所选 x,y 共用一个 η∈[0,1]。经典对照允许一比特和共享随机性。检测常数的比值以 L₂(M)>S(M) 为域。",
+          "reviewer": "site-review-T6j1tqH4pHaGOBbsYpC1vACB0kCZFZAQfa8UUfy4_IU",
+          "scope": "审计覆盖固定论文第二版、冻结 README、Target、登记与实施数据，以及已提交示例的请求、响应和状态。一般三结果模型的精确定义及其与秩一擦除模型等价的论证由本题具体化提供。开放状态证据对应 arXiv 第二版，Lean 结论范围为静态陈述对应。",
+          "source_statement": "原题来自 Diviánszky、Márton、Bene 和 Vértesi 的 arXiv:2211.17185v2，§II.C 印刷与 PDF 第 6 页，式 (38) 后一段末句的无编号问题。冻结 README 第 5–8 行给出等式和英语原句，第 34 行给出来源。https://arxiv.org/pdf/2211.17185v2#page=6"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。静态解释用到 Pauli 表示、有限维紧性和凸包、实数上下确界。相关数学依据是论文的检测常数界、二结果阈值和半效率模拟，以及冻结模型的仿射截面归约。固定材料提供的是原问和这些界的证据。",
+        "domains": "n、m 遍历正自然数。矩阵、布洛赫分量和概率取实数，消息取二值，完整结果取三值。基准优化的两族向量位于单位球面，一般模型的制备向量位于闭单位球。效率在闭区间 [0,1]。",
+        "evidence": {
+          "audit_sha256": "ad38b09ed41a804d720e2395091c590dd449c709f7bb3ad32606dfa7e6894564",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51022a5f3f193e42cc5863c21ed50b3493dc1d0222a972837deaf8b7d605c020"
+        },
+        "nonvacuity": "M=[−1] 给正分母的单位比值。论文式 (22) 给 K_D≥1.5682 和 K_D≤2，保证可跨尺寸找到比值严格大于一的见证，由式 (37) 在 η=1 得到非经典行为。第 12 页模拟与冻结题面的归约给出一般阈值的半效率下界。https://arxiv.org/pdf/2211.17185v2#page=4 https://arxiv.org/pdf/2211.17185v2#page=6 https://arxiv.org/pdf/2211.17185v2#page=12",
+        "preparer": "site-publication-d3ebd27dea52ea09c2b39823717a1b60561df448",
+        "reviewer": "site-review-T6j1tqH4pHaGOBbsYpC1vACB0kCZFZAQfa8UUfy4_IU",
+        "source_sha256": "16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224",
+        "target_digest": "1028e1a48a9f848bf138bd68d12b7c1f12b7ea1194a9f8d012244f4df890d257"
+      },
+      "source": {
+        "authors": [
+          "Péter Diviánszky",
+          "István Márton",
+          "Erika Bene",
+          "Tamás Vértesi"
+        ],
+        "locator": "§II.C, printed and PDF p. 6, unnumbered question in the paragraph after Eq. (38) that compares general qubit measurements with rank-one projective measurements.",
+        "path": "README.md",
+        "prior_credit": "Diviánszky, Márton, Bene, and Vértesi derive the rank-one projective threshold with no detection assigned to +1 in Eqs. (37)–(38) and give it as an upper bound for the general symmetric threshold. In §III.D (p. 12, Eqs. (68)–(74)) they adapt the Gisin–Gisin model (Ref. [27]) to simulate the full rank-one three-outcome statistics at detection efficiency 1/2 with one classical bit. This gives the same lower bound for the general threshold via the reduction under pointwise symmetry.",
+        "revision": "d3ebd27dea52ea09c2b39823717a1b60561df448",
+        "sha256": "16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224"
+      },
+      "state": "ready",
+      "target_digest": "1028e1a48a9f848bf138bd68d12b7c1f12b7ea1194a9f8d012244f4df890d257"
     }
   }
 }
