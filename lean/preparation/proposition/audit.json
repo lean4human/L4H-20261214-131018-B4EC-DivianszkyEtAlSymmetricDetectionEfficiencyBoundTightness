@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空尺寸排除。n 为一或二时，单比特足以标记全部制备输入，Bob 可以按设置抽样实现任意条件分布，所以这些尺寸可以纳入域且不会新增见证。",
+      "clause": "finite-experiment-domain",
+      "conclusion": "目标允许任意正有限尺寸，见证只需出现在其中一个实验。",
+      "definitions": "Fin n 和 Fin m 的零基下标与题面的正整数下标仅相差重新编号。Behavior 是两种输入与三种结果上的实值表。量子实现中的三维实向量编码二维复 Hilbert 空间上的量子比特。",
+      "dependencies": "使用 Behavior、Fin、symmetricQubitBehavior 和 classicalBehaviors。量子比特的语义来自布洛赫表示。",
+      "hypotheses": "两个尺寸有限且非空。一般模型的对称性和经典比较对同一组行列索引施加。",
+      "nonvacuity": "例如 n=m=1 时可取一个量子态及总和为恒等的三个效应。四制备两设置的具体见证可取矩阵的四行为 (±1,±1) 的所有符号对。任意单比特划分的两组行和相反，每组行和的曼哈顿范数至多为二，所以 L₂≤4。两个正交测量向量及与带符号向量和同向的四个纯态可得 4√2，从而在 η=1 见证非经典性。",
+      "quantifiers": "阈值集合中存在自然数 n、m 和同一尺寸的完整行为 P，尺寸必须各自严格为正。外层下确界遍历所有允许的 η。各行为的行、列分别对应制备输入和测量设置。",
+      "scope_and_credit": "README 第 38 行前两句和 Target 第 68–70 行逐字命中。论文第 2 页建立量子比特制备测量场景，第 6 页在阈值问题中允许任意见证尺寸。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零矩阵的总和为零。空尺寸上的和也为零，检测常数的外层已排除空尺寸。",
+      "clause": "witness-entry-sum",
+      "conclusion": "entrySum M 等于 S(M)，也是恒报正结果在矩阵见证中的值。",
+      "definitions": "两次有限求和遍历矩阵的行和列。每个元素出现一次，实值保证保留符号。",
+      "dependencies": "使用 Matrix、Fin、实数有限和。",
+      "hypotheses": "在检测常数中矩阵尺寸由外层限制为正，元素可取任意实数。",
+      "nonvacuity": "单元素矩阵 [−1] 的元素和为 −1，对应恒报正结果的见证值。",
+      "quantifiers": "对每个固定有限尺寸及该尺寸上任意实矩阵取总和。",
+      "scope_and_credit": "README 第 12 行首句和 Target 第 24–25 行逐字命中。S(M) 是论文第 4 页式 (20) 所定义的元素总和，也是第 6 页式 (37) 中的确定性赋值项。https://arxiv.org/pdf/2211.17185v2#page=4 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零矩阵时最大值为零。对非零矩阵，向量整体翻转可改变一切期望的符号。混态的线性平均仍受该最大值约束。",
+      "clause": "rank-one-witness",
+      "conclusion": "rankOneBound 取论文的 q(M)。一般二结果最大值 Q(M) 的定义域还包括秩零和秩二的投影，论文给出 Q(M) 可严格超过 q(M) 的情形。",
+      "definitions": "dot 是三坐标内积，unitSphere 用自身内积为一描述球面。纯态及有两个互补秩一投影的二结果测量给出期望值 aₓ·bᵧ。",
+      "dependencies": "使用 BlochVector、dot、unitSphere、有限求和、有限乘积的紧性与连续函数最大值。",
+      "hypotheses": "两族向量均在单位球面。有限个球面的乘积非空且紧，目标函数连续，因此实数值集合的上确界是最大值。",
+      "nonvacuity": "对 M=[−1] 取反向单位向量，得到最大值一。",
+      "quantifiers": "对固定 M，分别为每个制备 x 和每个设置 y 选择一个三维单位向量，遍历两族向量的所有组合。",
+      "scope_and_credit": "README 第 15 行的 q(M) 公式和 Target 第 32–38 行逐字命中。论文第 2 页式 (3)–(7) 区分秩一模型和一般极值，第 3 页式 (8) 给出秩一优化，并在随后文字明确说明 Q(M) 可更大。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒报正结果取到 S(M)，故 L₂(M)≥S(M)。若 L₂(M)=S(M)，针对任一个矩阵单元，可用一个比特标识该行并在该列翻转输出，见证值成为 S(M)−2Mₓᵧ，因此矩阵逐项非负。",
+      "clause": "classical-binary-witness",
+      "conclusion": "classicalBound 的 sSup 为该有限集合的最大值，等于 L₂(M)。",
+      "definitions": "BitStrategy 把两个函数组成一对。outcomeSign 将 Fin 2 的零、一分别映为正一、负一。二结果的期望正是 Bob 在确定性策略下返回的符号。",
+      "dependencies": "使用 BitStrategy、outcomeSign、有限求和及有限非空实值集合的最大值。",
+      "hypotheses": "两族函数可任取，且有限非空。实值线性见证在概率混合上的最大值等于其在确定性策略上的最大值。",
+      "nonvacuity": "对 M=[−1] 恒报负结果给 L₂(M)=1，严格超过 S(M)=−1。",
+      "quantifiers": "给定 M 后遍历每个制备到一比特消息的函数和每个消息、设置对到二值输出的函数。",
+      "scope_and_credit": "README 第 16 行的 L₂(M) 公式和 Target 第 27–30 行逐字命中。论文第 3 页式 (11)–(12) 用等价的正负一标签表示消息和响应。https://arxiv.org/pdf/2211.17185v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零矩阵及其他分母为零的矩阵不入集合。对 M=[−1] 分母为二，分子也为二。",
+      "clause": "detection-constant",
+      "conclusion": "Lean 定义给出式 (19) 经正分母限制后的跨尺寸上确界。论文式 (22) 与 §II.B 保证其为有限正实数。",
+      "definitions": "分子为 q(M)−S(M)，分母为 L₂(M)−S(M)，同一个 M 出现在全部三项中。有限尺寸无限增长时，上确界表达最优值，无须假定存在达到它的矩阵。",
+      "dependencies": "使用 entrySum、rankOneBound、classicalBound、实数除法与条件完备性，跨尺寸有界性来自论文式 (22) 和 §II.B。",
+      "hypotheses": "恒报正结果保证分母非负。分母为零时，单元翻转论证给出 M 逐项非负，随后由单位向量内积至多为一得 q(M)≤S(M)。这样的矩阵对式 (37) 给不出严格违例。",
+      "nonvacuity": "单元素见证给比值一。论文给更强的下界 1.5682 和上界 2，因此取倒数与用实数上确界均有数学意义。",
+      "quantifiers": "上确界跨遍所有正整数 n、m，以及相应尺寸的全部实矩阵，只收集满足 L₂(M)>S(M) 的比值。",
+      "scope_and_credit": "README 第 17 行的 K_D 公式和 Target 第 40–45 行逐字命中。论文第 4 页式 (19) 用 max 记最优比值，式 (21) 明列 L₂(M)>S(M) 的范围。第 6 页式 (38) 用同一常数作倒数基准。https://arxiv.org/pdf/2211.17185v2#page=4 https://arxiv.org/pdf/2211.17185v2#page=5 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "范数等于一的态是纯态，零布洛赫向量对应最大混态。零效应允许，包括效率一时可取零未探测效应。",
+      "clause": "qubit-states-and-effects",
+      "conclusion": "实坐标描述与任意量子比特密度矩阵和任意三结果量子比特 POVM 双向对应，球内点和非投影效应都在域内。",
+      "definitions": "Pauli 基将迹一厄米矩阵写作 (I+a·σ)/2，正性等价于 ‖a‖≤1。把效应写作 (tI+r·σ)/2，其两个特征值为 (t±‖r‖)/2，故半正定恰好等价于 t≥0 且 r·r≤t²。线性独立的 I 与三个 Pauli 分量使完备条件等价于系数总和分别为二和零。",
+      "dependencies": "使用二维 Hermitian 矩阵的 Pauli 展开、特征值公式、dot 和 unitBall。逐设置、逐坐标有限和对应算符系数求和。",
+      "hypotheses": "迹一、半正定和每个设置的 POVM 完备性均编码在 Lean 条件中。每个效应受恒等矩阵上界，因为另外两个效应正半定且三者和为恒等。",
+      "nonvacuity": "任取 η∈[0,1]，例如用两个效应各为 ηI/2，第三个为 (1−η)I，可以构成满足对称性的 POVM。",
+      "quantifiers": "每个 x 可取各自的一份态。每个 y 可取自己的三元效应族，族中的各效应共用于该设置下的所有 x。",
+      "scope_and_credit": "README 第 22 行首句和 Target 第 53–62 行逐字命中。论文第 2 页式 (1)–(7) 给出 Born 规则、布洛赫表示及一般二结果背景。三结果正效应族是冻结题面对第 6 页原问所作的明示具体化。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "η=0 时完整表恒报未探测。η=1 时所有选定输入上的未探测概率为零。只在所选态上等值的效应在这些态仿射包上的概率仍等值。",
+      "clause": "born-rule-and-symmetry",
+      "conclusion": "Lean 约束与完整 Born 概率和点态统一效率一致。固定独立擦除是取 E⊥|ᵧ=(1−η)I 的特例。",
+      "definitions": "由 Pauli 矩阵的迹恒等式得到 tr(ρₓEₒ|ᵧ)=(tᵧₒ+aₓ·rᵧₒ)/2。Fin 3 的零、一、二依次编码正一、负一、未探测。",
+      "dependencies": "使用 Pauli 矩阵的迹正交性、实内积及完整 POVM 条件。效率属于闭区间的条件在 generalThreshold 内。",
+      "hypotheses": "概率的非负性由 ‖r‖≤t、‖a‖≤1 和 Cauchy–Schwarz 得到，三项和由 POVM 完备性等于一。冻结题面的对称性约束选定制备上的未探测概率，允许未探测效应随设置变化。",
+      "nonvacuity": "取 aₓ 的 z 坐标均为零，令未探测效应为 (I+σ_z)/2，两个点击效应各为 (I−σ_z)/4。三个效应之和为 I，每个输入的未探测概率均为二分之一，且未探测效应含有非零的 σ_z 分量。",
+      "quantifiers": "Born 公式适用于每个 x、y 和 o。同一个 η 用于所选制备和设置的每一对，未探测条件在每一对上成立。",
+      "scope_and_credit": "README 第 23 行公式和第 24 行首句、Target 第 63–64 行逐字命中。Born 公式来自论文第 2 页式 (1)，第 6 页将受限模型的效率用于所有 x、y。点态要求是冻结一般三结果模型的定义。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三种常值响应均在凸包里。把未探测并入正结果给出二结果表，且保留经典可模拟性。",
+      "clause": "classical-three-outcome-set",
+      "conclusion": "classicalBehaviors 等于 C_A(n,m)。Bob 对输出作依赖 y 的随机重标记时，可预先为每个消息和设置抽样响应表，因此所得概率表仍在相应经典凸包内。",
+      "definitions": "对给定 f、g，指示函数恰产生每个 (x,y) 上的一个确定输出。convexHull 取这些表的实凸包，其权重同时适用于所有输入。",
+      "dependencies": "使用 Fin 2、Fin 3、条件指示函数和实凸包。有限策略集合也给出线性见证的有限极值和分离判据。",
+      "hypotheses": "编码器的输入只有 x，解码器的输入只有比特与 y，共享随机性独立于输入。固定随机种子后，局部抽样也可并入确定性响应。有限输入、消息及结果使所有确定性策略只有有限种，任意随机源经这些策略的分布归并成为有限凸组合。",
+      "nonvacuity": "例如恒报未探测策略给出 C_A 中的一个元素。对无未探测概率的表，前述合并映射使二结果见证同时成为完整三结果表的见证。",
+      "quantifiers": "固定 n、m 时，遍历所有确定性编码 f、响应 g 以及它们在完整概率表上的共同概率混合。",
+      "scope_and_credit": "README 第 24 行后半段及第 25 行、Target 第 47–51 行逐字命中。论文第 3 页式 (11)–(12) 给出二结果的确定性单比特响应，第 6 页的第三结果问题对应冻结题面中值域扩为三个结果的经典集合。https://arxiv.org/pdf/2211.17185v2#page=3 https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "η=0 的表可经典模拟。下确界可以等于一个没有严格见证的效率，目标允许此情形。冻结题面的点态归约和论文的半效率模拟给出下界 1/2。",
+      "clause": "general-threshold",
+      "conclusion": "该实数是跨全部有限实验的临界效率。独立擦除的秩一二结果见证在 η>1/K_D 时可以提升为同效率的完整三结果见证，因此这个下确界至多为 1/K_D。",
+      "definitions": "generalThreshold 对全部可见证的效率集合取 sInf。对同一 η，量子实现与经典集合的比较都基于 P 所在的同一个有限实验。",
+      "dependencies": "使用 Set.Icc、实数下确界、对称量子行为和经典凸包。非空性及上界由 Eqs. (19)、(22)、(37)–(38) 和粗粒化保经典性支持。",
+      "hypotheses": "见证用严格的集合外成员条件。量子实现中的所有逐点条件随 P 一起满足。集合有下界零，且从式 (19)、(22)、(37) 可得非空。",
+      "nonvacuity": "K_D≥1.5682>1，所以有正分母矩阵的比值严格大于一。在 η=1 取该矩阵的秩一最大值，式 (37) 严格成立。提升后的三结果表见证效率一属于集合。",
+      "quantifiers": "候选效率属于 [0,1]。对同一个 η，存在正有限 n、m，存在一个满足对称量子实现且在同尺寸经典凸包之外的完整表 P。",
+      "scope_and_credit": "README 第 26 行首句和 Target 第 66–70 行逐字命中。阈值的精确集合来自冻结题面对 §II.C 的具体化。论文第 6 页式 (37)–(38) 建立受限模型阈值，第 12 页 §III.D 给出半效率三结果模拟所需统计。https://arxiv.org/pdf/2211.17185v2#page=6 https://arxiv.org/pdf/2211.17185v2#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "命题比较全局最优界，以实数的上、下确界处理有限尺寸见证所能逼近的值，因此取等无需任何实验在临界点产生严格违例。",
+      "clause": "tightness-equality",
+      "conclusion": "目标正好询问上界取等。其否定由 η_gen≤1/K_D 等价于 η_gen<1/K_D。由点态对称归约，同一严格不等式也刻画保留第三结果的秩一独立擦除阈值是否改善。",
+      "definitions": "等式左边是完整三结果的一般阈值，右边是秩一独立擦除后把未探测并到正结果的二结果阈值 1/K_D。",
+      "dependencies": "使用 generalThreshold、detectionConstant、实数除法及序。与第三结果子问的等价还用到正效应的谱分解及本证据所列出的仿射截面归约。",
+      "hypotheses": "沿用两边定义中的所有约束。论文已给上界，经保经典的结果合并传递给这一具体模型。",
+      "nonvacuity": "论文给 K_D 的有限正界，加上半效率模拟和二结果见证提升，得到 1/2≤η_gen≤1/K_D，确立两个有定义的实数及需判定的比较。",
+      "quantifiers": "wishpool_target_prop 是闭合等式。阈值内对每个效率考察是否存在某个有限量子见证，基准内取所有正有限尺寸和全部合格矩阵比值的上确界。",
+      "scope_and_credit": "README 第 5–6 行和 Target 第 72–75 行逐字命中。四位作者提出的原问位于第 6 页式 (38) 后一段的末句。第三结果子问出现在同段，模型等价的论证见本次静态审计。https://arxiv.org/pdf/2211.17185v2#page=6",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51022a5f3f193e42cc5863c21ed50b3493dc1d0222a972837deaf8b7d605c020",
+  "repository": "lean4human/L4H-20261214-131018-B4EC-DivianszkyEtAlSymmetricDetectionEfficiencyBoundTightness",
+  "reviewer_operation": "site-review-T6j1tqH4pHaGOBbsYpC1vACB0kCZFZAQfa8UUfy4_IU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "审计支持冻结题面、目标和归功。永久题号 L4H-20261214-131018-B4EC-DivianszkyEtAlSymmetricDetectionEfficiencyBoundTightness 的冻结修订为 1，来源提交 d3ebd27dea52ea09c2b39823717a1b60561df448。review-context.json 与 review-envelope.json 的正文一致。README 的标题、完整英文题面、来源和假设各自与实施请求及登记快照逐字一致，README SHA-256 为 16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224。登记与实施请求的中英文标题、题面、来源和假设亦逐项相等，登记另外附有 subjects。冻结 Target、修订实施 Target 及两个 JSON 解码的 Lean 字节相同，含末尾换行，SHA-256 为 1028e1a48a9f848bf138bd68d12b7c1f12b7ea1194a9f8d012244f4df890d257。修订实施请求 SHA-256 为 f6403620f23327ca6fce0b9a257120990f6023a8c35ec08bdae7412f0a610b5e。此前被指出的 namespace 与 end 包裹已移除。原稿去掉该包裹、统一限定名前缀并折叠空白后，定义文本和等式均逐项一致。https://github.com/lean4human/L4H-20261214-131018-B4EC-DivianszkyEtAlSymmetricDetectionEfficiencyBoundTightness/blob/d3ebd27dea52ea09c2b39823717a1b60561df448/README.md\n\n固定 PDF 的 SHA-256 为 128ed755eeacb817e0ec1e3d93061263f56d06509520b9ead441688c653d86a9，自 PDF 提取的布局文本与存档全文逐字节一致。首页归功为 Péter Diviánszky、István Márton、Erika Bene、Tamás Vértesi，和 README 第 34 行、登记 authors 及 open-as-of 引用的 origin.proposers 顺序、拼写及重音一致。出版坐标为 Scientific Reports 13, 13200 (2023)，DOI 10.1038/s41598-023-39529-0。开放日期 2023 年 8 月 29 日采用首页 arXiv v2 标记，首页稿件内日期显示 8 月 30 日。印刷和 PDF 第 6 页 §II.C，式 (38) 后段末句的数学下标转写为 KaTeX 后为 “Hence, we can say that the most general symmetric detection efficiency threshold is upper bounded by $1/K_D$, and it is an open problem whether this upper bound is tight or not.” 冻结 README 第 8 行逐字引述，同段还明确问第三结果能否降低阈值，并指出式 (7) 的 Q(M) 可超过式 (8) 的 q(M)。https://doi.org/10.1038/s41598-023-39529-0 https://arxiv.org/pdf/2211.17185v2#page=1 https://arxiv.org/pdf/2211.17185v2#page=6\n\n七条登记引用覆盖原问及开放版本、式 (37)–(38)、一般二结果式 (1)–(7)、秩一和经典式 (8) 与 (12)、常数式 (19)–(22)、§III.D 与 Ref. [27]。论文在第 6 页对固定擦除并将未探测并入正结果写出计算。对正分母矩阵，式 (37) 化为 η(q−S)/(L₂−S)>1。若 L₂=S，逐单元翻转策略迫使 M 逐项非负，进而 q≤S，严格违例无从产生。用 K_D 的正有限上确界及 q 的紧域最大值，可在每个满足 1/K_D<η≤1 的效率取到一个二结果见证。把未探测并入正结果是经典比特响应的本地输出重标记，故同一个秩一擦除实验的完整三结果表也必在经典凸包之外。这给一般模型上界。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=3 https://arxiv.org/pdf/2211.17185v2#page=4 https://arxiv.org/pdf/2211.17185v2#page=6\n\n冻结题面把一般对称性明定为所有实际制备和设置共用同一未探测概率，允许三个任意正效应。README 第 28 行的归约可独立验证。令 V 为制备布洛赫向量之差的张成，写 aₓ=a⊥+vₓ，其中 vₓ∈V、a⊥⊥V，令 R=√(1−‖a⊥‖²)。η=0 时恒报未探测。V={0} 或 R=0 时制备相同，Bob 可依设置直接抽样，这些情形均为经典。其余情形在 V 内使用新制备 vₓ/R。点击效应 (tI+r·σ)/2 在截面 a⊥+{v∈V:‖v‖≤R} 上处处非负，故 t+a⊥·r≥R‖proj_V r‖。将点击效应换成 ((t+a⊥·r)I+R proj_V(r)·σ)/(2η)。其为正，且新制备上的期望是原来的条件点击概率。总点击概率作为仿射函数在所有选定制备上等于 η，故在它们仿射包上恒等于 η。两新效应的布洛赫分量在 V 内，因而两者正好和为 I。对其中一个效应做谱分解，以其秩一投影测量结果为输入，按特征值随机重标记点击，就实现这一对二结果效应。在投影测量上先独立擦除概率 1−η，保留未探测并重标点击，完整表便复原。重标记保留经典集合，一般模型的见证因此推出同效率的秩一擦除见证。反向包含由效应 ηΠ、η(I−Π)、(1−η)I 得到。所以两个模型的可见证效率集合相同，η₃=η_gen，第三结果的严格改善等价于冻结等式的否定。https://arxiv.org/pdf/2211.17185v2#page=6\n\n论文第 12 页 §III.D 式 (68)–(74) 将 Gisin–Gisin 的探测漏洞单态模型改编成制备测量的单比特模拟。第 15 页 Ref. [27] 署名 N. Gisin 和 B. Gisin，对应 Physics Letters A 260, 323 (1999)。按图 1 和式 (73) 的符号约定，均匀单位向量 λ 给点击概率平均 E|b·λ|=1/2，点击上的有符号平均为 E[(b·λ)sgn(a·λ)]=a·b/2。故完整表的两个点击概率为 (1±a·b)/4，未探测概率为 1/2。有限实验中按各制备的纯态分解抽取预先共享的选取表，给混态模拟。对三结果表再随机擦除可覆盖所有更低效率。结合仿射截面归约，有 η_gen≥1/2。两种界和归约均作为原问的背景证据，所核固定材料把取等判定留为原问。同篇 §III.A 的统一范数改进另属一个冻结目标。https://arxiv.org/pdf/2211.17185v2#page=2 https://arxiv.org/pdf/2211.17185v2#page=9 https://arxiv.org/pdf/2211.17185v2#page=12 https://arxiv.org/pdf/2211.17185v2#page=15\n\n格式核对以用户指定的 Daugherty 猜想 6.2 request.json 及同目录的 response.json、after.json 为准。该请求得到 HTTP 200，随后同一来源提交和目标摘要的审核状态读回为 submitted，登记修订从 1 变为 2。本证据复用该请求的冻结坐标、proposal、audit 和 agentDisclosure 结构。reading 的两个语言对象各只含三项纯文字。proposal 的每组引句按原始 UTF-8 文件逐字连续命中，并在 audit 中按 id 逐条配对。审核针对本题冻结修订 1 的静态来源和数学陈述。",
+  "source_digest": "16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224",
+  "target_id": "proposition"
+}
