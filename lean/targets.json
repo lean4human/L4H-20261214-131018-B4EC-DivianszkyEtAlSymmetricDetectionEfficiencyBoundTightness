@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-131018-B4EC-DivianszkyEtAlSymmetricDetectionEfficiencyBoundTightness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1028e1a48a9f848bf138bd68d12b7c1f12b7ea1194a9f8d012244f4df890d257",
+      "source": {
+        "revision": "d3ebd27dea52ea09c2b39823717a1b60561df448",
+        "path": "README.md",
+        "sha256": "16c35cf596104bc6f78c673d720bc38802b02f7a0a4a7569daaabd65a62c0224",
+        "authors": [
+          "Péter Diviánszky",
+          "István Márton",
+          "Erika Bene",
+          "Tamás Vértesi"
+        ],
+        "locator": "§II.C, printed and PDF p. 6, unnumbered question in the paragraph after Eq. (38) that compares general qubit measurements with rank-one projective measurements.",
+        "prior_credit": "Diviánszky, Márton, Bene, and Vértesi derive the rank-one projective threshold with no detection assigned to +1 in Eqs. (37)–(38) and give it as an upper bound for the general symmetric threshold. In §III.D (p. 12, Eqs. (68)–(74)) they adapt the Gisin–Gisin model (Ref. [27]) to simulate the full rank-one three-outcome statistics at detection efficiency 1/2 with one classical bit. This gives the same lower bound for the general threshold via the reduction under pointwise symmetry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the upper bound $1/K_D$ tight for the general symmetric detection-efficiency threshold? In the model defined below, decide whether\n$$\\eta_{\\mathrm{gen}}=\\frac{1}{K_D}.$$\n\n> Hence, we can say that the most general symmetric detection efficiency threshold is upper bounded by $1/K_D$, and it is an open problem whether this upper bound is tight or not.\n\nIn the same paragraph, the authors first ask whether keeping no detection as a third outcome can lower the threshold. They also point out that the general binary qubit maximum $Q(M)$ in Eq. (7) can exceed the rank-one projective maximum $q(M)$ in Eq. (8). The benchmark $1/K_D$ uses $q(M)$.\n\nFor each finite real matrix $M\\in\\mathbb R^{n\\times m}$ let $S(M)=\\sum_{x,y}M_{xy}$. The quantities in Eqs. (8), (12) and (19)–(20) are\n$$\n\\begin{aligned}\nq(M)&=\\max_{a_x,u_y\\in S^2}\\sum_{x,y}M_{xy}\\,a_x\\cdot u_y,\\\\\nL_2(M)&=\\max_{f,g}\\sum_{x,y}M_{xy}\\,g(f(x),y),\\\\\nK_D&=\\sup_{\\substack{n,m\\ge1,\\ M\\in\\mathbb R^{n\\times m}\\\\ L_2(M)>S(M)}}\\frac{q(M)-S(M)}{L_2(M)-S(M)}.\n\\end{aligned}\n$$\nHere $S^2$ is the unit sphere in $\\mathbb R^3$, $f:[n]\\to\\{0,1\\}$ and $g:\\{0,1\\}\\times[m]\\to\\{+1,-1\\}$. The supremum ranges over all finite sizes.\n\nFor this formulation of the general model, take arbitrary qubit density matrices $\\rho_x$ and arbitrary three-outcome qubit POVMs $(E_{o\\mid y})_{o\\in A}$, with $E_{o\\mid y}$ positive semidefinite and $\\sum_{o\\in A}E_{o\\mid y}=I$. The full conditional distribution and symmetry condition are\n$$P(o\\mid x,y)=\\operatorname{tr}(\\rho_xE_{o\\mid y}),\\qquad P(\\bot\\mid x,y)=1-\\eta\\quad\\text{for every }x,y.$$\nThe symmetry condition applies to the chosen preparations. For the same sizes and outcomes, let $C_A(n,m)$ be the convex hull of the deterministic one-bit behaviors\n$$P(o\\mid x,y)=\\mathbf 1_{\\{o=g(f(x),y)\\}},\\qquad f:[n]\\to\\{0,1\\},\\quad g:\\{0,1\\}\\times[m]\\to A.$$\nDefine $\\eta_{\\mathrm{gen}}$ as the infimum of the efficiencies $\\eta\\in[0,1]$ for which some finite experiment above has $P\\notin C_A(n,m)$. For rank-one projective measurements with independent loss, assigning every no-detection event to $+1$ gives the binary threshold $1/K_D$ in Eqs. (37)–(38). Merging $\\bot$ with $+1$ preserves classical one-bit simulability, so every violation in that binary model gives a violation in the full three-outcome model at the same efficiency. Thus $\\eta_{\\mathrm{gen}}\\le 1/K_D$.\n\nLet $\\eta_3$ denote the threshold when $\\bot$ is kept and Bob uses rank-one projective measurements with independent erasure of probability $1-\\eta$. Under the pointwise symmetry above, $\\eta_3=\\eta_{\\mathrm{gen}}$. One can rescale the intersection of the Bloch ball with the affine hull of the preparation vectors, express the conditional click statistics by binary qubit effects, and implement those effects by projective measurement and classical relabeling of clicks. Such relabeling preserves the classical one-bit set. In this formulation, a strict improvement from the third outcome is therefore equivalent to $\\eta_{\\mathrm{gen}}<1/K_D$.\n\nIn §III.D (p. 12), the authors adapt the Gisin–Gisin model (Ref. [27]) to simulate the three-outcome rank-one statistics with one classical bit at efficiency $1/2$. Mixing preparations and adding independent erasure extend the simulation to mixed states and lower efficiencies. The threshold relation then gives $1/2\\le\\eta_{\\mathrm{gen}}\\le 1/K_D$.",
+          "title": "Diviánszky–Márton–Bene–Vértesi question on tightness of the general symmetric detection-efficiency bound",
+          "value": "Determines whether general qubit measurements and an explicit no-detection outcome can certify a qubit at a strictly lower symmetric efficiency than the threshold obtained from the paper’s rank-one binary model."
+        },
+        "zh": {
+          "statement": "一般对称检测效率阈值的上界 $1/K_D$ 是否紧？对下述模型，判定\n$$\\eta_{\\mathrm{gen}}=\\frac{1}{K_D}$$\n是否成立。\n\n> 因此，最一般的对称检测效率阈值以 $1/K_D$ 为上界，这个上界是否紧是一个开放问题。\n\n同一段先问将未探测单列为第三种结果能否降低阈值，又指出式 (7) 中一般二结果量子比特测量的最大值 $Q(M)$ 可能超过式 (8) 中秩一投影测量的最大值 $q(M)$。基准 $1/K_D$ 用 $q(M)$ 定义。\n\n对每个有限实矩阵 $M\\in\\mathbb R^{n\\times m}$，记 $S(M)=\\sum_{x,y}M_{xy}$。式 (8)、(12) 和 (19)–(20) 中的量为\n$$\n\\begin{aligned}\nq(M)&=\\max_{a_x,u_y\\in S^2}\\sum_{x,y}M_{xy}\\,a_x\\cdot u_y,\\\\\nL_2(M)&=\\max_{f,g}\\sum_{x,y}M_{xy}\\,g(f(x),y),\\\\\nK_D&=\\sup_{\\substack{n,m\\ge1,\\ M\\in\\mathbb R^{n\\times m}\\\\ L_2(M)>S(M)}}\\frac{q(M)-S(M)}{L_2(M)-S(M)}.\n\\end{aligned}\n$$\n这里 $S^2$ 是 $\\mathbb R^3$ 的单位球面，$f:[n]\\to\\{0,1\\}$，$g:\\{0,1\\}\\times[m]\\to\\{+1,-1\\}$。上确界遍历所有有限尺寸。\n\n这里将一般模型具体化如下。取任意量子比特密度矩阵 $\\rho_x$ 和任意三结果量子比特 POVM $(E_{o\\mid y})_{o\\in A}$，其中每个效应 $E_{o\\mid y}$ 都是半正定矩阵，且 $\\sum_{o\\in A}E_{o\\mid y}=I$。完整条件分布和对称条件为\n$$P(o\\mid x,y)=\\operatorname{tr}(\\rho_xE_{o\\mid y}),\\qquad P(\\bot\\mid x,y)=1-\\eta\\quad\\text{对所有 }x,y.$$\n对称条件施于实际选取的制备态。对同样的尺寸和结果集，令 $C_A(n,m)$ 为以下确定性单比特策略所产生行为的凸包。\n$$P(o\\mid x,y)=\\mathbf 1_{\\{o=g(f(x),y)\\}},\\qquad f:[n]\\to\\{0,1\\},\\quad g:\\{0,1\\}\\times[m]\\to A.$$\n令 $\\eta_{\\mathrm{gen}}$ 为所有能使上述某个有限实验满足 $P\\notin C_A(n,m)$ 的效率 $\\eta\\in[0,1]$ 的下确界。对有独立损失的秩一投影测量，把每次未探测都报告为 $+1$，就得到式 (37)–(38) 的二结果阈值 $1/K_D$。把 $\\bot$ 并入 $+1$ 保持经典单比特可模拟性。因此，在二结果模型中能于某效率见证量子行为的实验，保留完整三结果后也能在同一效率给出见证。这给出 $\\eta_{\\mathrm{gen}}\\le 1/K_D$。\n\n令 $\\eta_3$ 为保留 $\\bot$、采用秩一投影测量且以概率 $1-\\eta$ 独立擦除时的阈值。在上述逐点对称条件下，$\\eta_3=\\eta_{\\mathrm{gen}}$。将布洛赫球与制备态布洛赫向量的仿射包相交所得的截面缩放后，点击条件下的统计可由二结果量子比特效应表示。这些效应可用投影测量和对点击结果的经典重标记实现，而这种重标记保持经典单比特集合。因此，在这个模型中，第三结果能使阈值严格降低等价于 $\\eta_{\\mathrm{gen}}<1/K_D$。\n\n作者在第 III.D 节（第 12 页）改编了 Gisin–Gisin 模型（参考文献 [27]），以一个经典比特在检测效率 $1/2$ 时模拟秩一测量的三结果统计。混合制备态并增加独立擦除，可将模拟推广到混态和更低的效率。由上述阈值关系得到 $1/2\\le\\eta_{\\mathrm{gen}}\\le 1/K_D$。",
+          "title": "Diviánszky–Márton–Bene–Vértesi 关于一般对称检测效率上界紧性的提问",
+          "value": "判定允许一般量子比特测量并显式保留未探测结果后，能否在比论文秩一二结果模型阈值更低的对称检测效率下认证量子比特。"
+        }
+      }
+    }
+  }
 }
